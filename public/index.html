@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fleet</title>
+<link rel="stylesheet" href="/leaflet.css">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<aside>
+  <header><h1>Fleet</h1><span id="line" role="status">Signed out</span></header>
+  <form id="enter">
+    <label>Dispatcher's token <input name="token" type="password" required autocomplete="off"></label>
+    <button>Open the map</button>
+    <p id="refused" role="alert"></p>
+  </form>
+  <section id="chosen" hidden></section>
+  <section id="fleet" hidden><h2>Vehicles</h2><ul id="vehicles"></ul></section>
+  <section id="news" hidden><h2>What happened</h2><ol id="events"></ol></section>
+  <section id="places" hidden><h2>Zones</h2><ul id="zones"></ul>
+    <button id="draw" type="button">Add a zone</button>
+    <form id="zone" hidden>
+      <p>Click the map where its middle should be.</p>
+      <label>Name <input name="name" required maxlength="60"></label>
+      <label>Radius in metres <input name="radius" type="number" min="20" max="100000" value="500" required></label>
+      <div><button disabled>Save</button> <button type="button" id="cancel">Cancel</button></div>
+      <p id="zone-error" role="alert"></p>
+    </form>
+  </section>
+</aside>
+<div id="map"></div>
+<div id="replay" hidden><button id="play" type="button">Play</button><input id="at" type="range" min="0" aria-label="Time in the trip"><output id="moment"></output><button id="stop" type="button">Close</button></div>
+<script src="/leaflet.js"></script>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "fleet-tracker",
+  "version": "1.0.0",
+  "description": "Live vehicle map: devices report over HTTP, dispatchers watch over WebSockets",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/main.ts",
+    "simulate": "node src/simulate.ts",
+    "check": "tsc",
+    "test": "node --disable-warning=ExperimentalWarning --test \"test/*.test.ts\""
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "typescript": "^7.1.2"
+  }
+}
