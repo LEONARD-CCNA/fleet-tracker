@@ -84,7 +84,7 @@ function place(v) {
   vehicles.set(v.id, v);
   if (!v.last) return;
   const at = [v.last.lat, v.last.lon];
-  if (!pins.has(v.id)) pins.set(v.id, L.marker(at, { title: v.name }).on('click', () => choose(v.id)).addTo(map));
+  if (!pins.has(v.id)) pins.set(v.id, L.marker(at, { title: v.name, icon: icon(v) }).on('click', () => choose(v.id)).addTo(map));
   pins.get(v.id).setLatLng(at).setIcon(icon(v));
   if (v.id === chosen) drawChosen();
 }
@@ -179,7 +179,8 @@ $('play').onclick = () => {
 
 const WORDS = { speeding: 'was speeding', entered: 'entered', left: 'left', offline: 'went quiet', online: 'is back', 'trip ended': 'finished a trip' };
 function drawEvents() {
-  $('events').replaceChildren(...events.slice(0, 20).map(e => el('li', {}, el('time', { className: 'quiet' }, clock(e.at)),
+  // Newest by when it happened: a device that catches up tells of things that are long past.
+  $('events').replaceChildren(...[...events].sort((a, b) => b.at - a.at).slice(0, 20).map(e => el('li', {}, el('time', { className: 'quiet' }, clock(e.at)),
     el('span', { className: ['speeding', 'offline'].includes(e.kind) ? 'alert' : '' }, `${e.name} ${WORDS[e.kind]}`), ' ', ['entered', 'left'].includes(e.kind) ? e.detail : el('span', { className: 'quiet' }, e.detail))));
   if (!events.length) $('events').append(el('li', { className: 'quiet' }, 'Nothing yet.'));
 }
