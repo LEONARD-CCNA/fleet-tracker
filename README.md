@@ -22,6 +22,10 @@ npm run simulate        # six made-up vehicles, with half an hour already behind
 
 Open http://localhost:8200 and sign in with the token.
 
+Playing back a trip:
+
+![Van 2's trip along Thika Road, half way through](docs/replay.png)
+
 ## Connecting a real vehicle
 
 Add it, and give the key to its device:
